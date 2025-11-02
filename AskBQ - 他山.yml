@@ -1,0 +1,674 @@
+app:
+  description: 知其然不若知其所以然，思考过程比答案重要，好的思考联路需要好的问题联路。
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: advanced-chat
+  name: AskBQ - 他山（flow版）
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/deepseek:0.0.6@dd589dc093c8084925858034ab5ec1fdf0d33819f43226c2f8c4a749a9acbbb2
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/tongyi:0.0.37@9e635dd61046ede51c76c174a0c7dc723616cd6698b18c0273c0ee11aeb9accd
+    version: null
+kind: app
+version: 0.4.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: 如你有表达不清的疑问，可先与我沟通；我将为你梳理历史相关问题，提供更准确的提法、共识及潜在预设，并给出优化后的问题与参考资料。
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions:
+    - 接口返回 404 错误，是什么原因？
+    - 在祈祷的时候抽烟行不行？
+    - iptable是如何管理、保存网段的
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        sourceType: start
+        targetType: llm
+      id: 1741946765054-llm
+      source: '1741946765054'
+      sourceHandle: source
+      target: llm
+      targetHandle: target
+      type: custom
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+      id: 1741946856818-source-1741947030046-target
+      source: '1741946856818'
+      sourceHandle: source
+      target: '1741947030046'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+      id: 1741946856818-source-1741947281861-target
+      source: '1741946856818'
+      sourceHandle: source
+      target: '1741947281861'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+      id: llm-source-1741946856818-target
+      source: llm
+      sourceHandle: source
+      target: '1741946856818'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+      id: 1741947030046-source-1751546580286-target
+      source: '1741947030046'
+      sourceHandle: source
+      target: '1751546580286'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+      id: 1741947281861-source-1751546580286-target
+      source: '1741947281861'
+      sourceHandle: source
+      target: '1751546580286'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+      id: 1741946856818--1751546830127-target
+      source: '1741946856818'
+      sourceHandle: source
+      target: '1751546830127'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+      id: 1751546830127-source-1751546580286-target
+      source: '1751546830127'
+      sourceHandle: source
+      target: '1751546580286'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+      id: 1741946856818--1751547161880-target
+      source: '1741946856818'
+      sourceHandle: source
+      target: '1751547161880'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+      id: 1751547161880-source-1751546580286-target
+      source: '1751547161880'
+      sourceHandle: source
+      target: '1751546580286'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+      id: 1751546580286-source-1760516630761-target
+      source: '1751546580286'
+      sourceHandle: source
+      target: '1760516630761'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 1760516630761-source-1751547114880-target
+      source: '1760516630761'
+      sourceHandle: source
+      target: '1751547114880'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: Start
+        type: start
+        variables: []
+      height: 51
+      id: '1741946765054'
+      position:
+        x: 30
+        y: 275
+      positionAbsolute:
+        x: 30
+        y: 275
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 按照语法结构拆解问题，并补充详细
+        model:
+          completion_params: {}
+          mode: chat
+          name: qwen-plus
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: d4943f23-2470-4e52-b7ac-a335bcfd52e7
+          role: system
+          text: '请改正我给出的文本，使之阅读通顺。
+
+
+            要求如下：
+
+            1. 修复错别字
+
+            2. 修复错误标点符号
+
+            3. 不要做其他任何修改
+
+
+            请直接给出结果，不要给出任何其他提示内容。'
+        - id: b163d297-36d4-40c0-86c6-a17f41b68f2e
+          role: user
+          text: '{{#sys.query#}}'
+        selected: false
+        structured_output_enabled: false
+        title: 预处理
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 115
+      id: llm
+      position:
+        x: 334
+        y: 275
+      positionAbsolute:
+        x: 334
+        y: 275
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 按照语法树把问题优化
+        model:
+          completion_params: {}
+          mode: chat
+          name: qwen-plus
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 7195538c-2ea4-459c-88ac-ee4cdc5068bc
+          role: system
+          text: 分析问题所在的领域、可能跨多个领域。请直接说明对应的领域即可。
+        - id: 678cf06d-a677-483a-a3ee-c25e9b7600e8
+          role: user
+          text: '{{#llm.text#}}'
+        selected: false
+        title: 领域发现
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 115
+      id: '1741946856818'
+      position:
+        x: 638
+        y: 275
+      positionAbsolute:
+        x: 638
+        y: 275
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 历史查询，观察人类历史上这个问题是否已经有过类似的问题，给出对应的问题。
+        model:
+          completion_params: {}
+          mode: chat
+          name: deepseek-chat
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: 6f6483cd-045c-4759-b294-56ed311f93e3
+          role: system
+          text: '在{{#1741946856818.text#}}等领域的历史中，对问题“{{#llm.text#}}”，是否存在类似问题？
+
+            输出要求：
+
+            1. 请分别列出每个领域中的三个问题。'
+        selected: false
+        title: 尝试1领域问题发现
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 147
+      id: '1741947030046'
+      position:
+        x: 942
+        y: 275
+      positionAbsolute:
+        x: 942
+        y: 275
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params: {}
+          mode: chat
+          name: deepseek-chat
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: e5bb346c-08c4-49b9-97c2-80b74a4f6cad
+          role: system
+          text: 结合这个问题是{{#1741946856818.text#}}这些领域的问题，那么我的问题也可以发散、拓展、迁移到哪些领域？
+        - id: 3eb5e505-836e-4a18-bd0a-e53785047522
+          role: user
+          text: '{{#llm.text#}}'
+        selected: false
+        title: 拓展节点
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 87
+      id: '1741947281861'
+      position:
+        x: 942
+        y: 465
+      positionAbsolute:
+        x: 942
+        y: 465
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        author: YoYooStone
+        desc: ''
+        height: 160
+        selected: false
+        showAuthor: true
+        text: '{"root":{"children":[{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"根据用户抽象秒出暴力拆解，各种尝试并行计算，而不是一个对话一起来。","type":"text","version":1},{"type":"linebreak","version":1},{"detail":0,"format":0,"mode":"normal","style":"","text":"目前qwen-max最便宜，后续要考虑动态资费ranking。deepseek有夜间闲时打折活动，可以在不同时期调度到不同地方","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""}],"direction":"ltr","format":"","indent":0,"type":"root","version":1}}'
+        theme: blue
+        title: ''
+        type: ''
+        width: 301
+      height: 160
+      id: '1741947481349'
+      position:
+        x: 375.2399914248358
+        y: 43
+      positionAbsolute:
+        x: 375.2399914248358
+        y: 43
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-note
+      width: 301
+    - data:
+        author: YoYooStone
+        desc: ''
+        height: 260
+        selected: false
+        showAuthor: true
+        text: '{"root":{"children":[{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"尝试2","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"尝试分析用户产生疑惑的原因，给出分支","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"尝试3","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"领域分析，拆解用户疑惑的问题，可能涉及的领域。在对应不同领域是否可以进行深入","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"描述表达","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"根据语法树，分析用户的语言漏洞和不具体的地方，把程度副词、形容词、感觉描述转换成可以量化的词汇进行深入","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""}],"direction":"ltr","format":"","indent":0,"type":"root","version":1}}'
+        theme: blue
+        title: ''
+        type: ''
+        width: 499
+      height: 260
+      id: '1751546279168'
+      position:
+        x: 1160.8518684647634
+        y: -53.88405944040585
+      positionAbsolute:
+        x: 1160.8518684647634
+        y: -53.88405944040585
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-note
+      width: 499
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params: {}
+          mode: chat
+          name: deepseek-chat
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: a9d9d127-2501-45ae-a595-7cd5d8dadd08
+          role: system
+          text: '请你整理我提供的文本文字，以阅读性高的形式来整理文本。
+
+
+            输出要求类似论文格式：
+
+            1. 第一部份为摘要（原始疑问{{#sys.query#}}）
+
+            2. 第二部分为：尝试给出这个疑惑{{#llm.text#}}更好的提问方式。以及分析为什么一开始没有这么提问的可能性。
+
+            3. 按照逻辑总结段落
+
+            4. 不可以起总标题，但是每个段落要有子标题'
+        - id: 5c9e8b6d-2fd6-4858-a44c-356748cd7638
+          role: user
+          text: '1. 我有一个原始疑问：{{#sys.query#}}
+
+            2. 疑问的背景可能隐含一些前提和假设，那么这些前提和假设的合理性评估：{{#1751547161880.text#}}
+
+            3. 这个原始疑问涉及的领域是：{{#1741946856818.text#}}
+
+            4. 针对领域可以拓展出的问题是：{{#1741947030046.text#}}
+
+            5. 针对领域可以拓展出的定论有：{{#1751546830127.text#}}
+
+            6. 可以拓展的问题：{{#1741947281861.text#}}'
+        selected: true
+        title: 总结大纲
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 87
+      id: '1751546580286'
+      position:
+        x: 1244.7987194067805
+        y: 435
+      positionAbsolute:
+        x: 1244.7987194067805
+        y: 435
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params: {}
+          mode: chat
+          name: deepseek-chat
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: 90bfa682-c940-4a4a-8165-faccfc9a60e3
+          role: system
+          text: '在{{#1741946856818.text#}}等领域的历史中，对问题“{{#llm.text#}}”，是否存在类似问题？
+
+            输出要求：
+
+            请分别列出每个领域中的研究现状和可能有的共识'
+        selected: false
+        title: 尝试2领域共识
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 87
+      id: '1751546830127'
+      position:
+        x: 942
+        y: 595
+      positionAbsolute:
+        x: 942
+        y: 595
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '## 原问题
+
+
+          {{#sys.query#}}
+
+
+          ## 好问题指数
+
+
+          {{#1760516630761.text#}}
+
+
+          ## 问题优化及拓展
+
+
+          {{#1751546580286.text#}}'
+        desc: ''
+        selected: false
+        title: Answer
+        type: answer
+        variables: []
+      height: 140
+      id: '1751547114880'
+      position:
+        x: 1962.580932313578
+        y: 435
+      positionAbsolute:
+        x: 1962.580932313578
+        y: 435
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params: {}
+          mode: chat
+          name: deepseek-chat
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: 5502f4c3-871c-44bb-9375-edb24b2ccf74
+          role: system
+          text: "当我有疑惑的时候，请先不要给我任何答案。请分析我的问题中，是否有一些隐含的前提假设或前提条件。  \n输出要求：  \n1. 罗列前提条件和隐含假设\
+            \  \n2. 对每一点作出可行性分析，并进行适当的质疑"
+        - id: ded37ba2-a253-4322-b2c1-227100bbdc3e
+          role: user
+          text: 我现在有一个问题“{{#llm.text#}}”请帮我分析
+        selected: false
+        title: 尝试3背景质疑
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 87
+      id: '1751547161880'
+      position:
+        x: 942
+        y: 725
+      positionAbsolute:
+        x: 942
+        y: 725
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params: {}
+          mode: chat
+          name: qwq-plus
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: d36e09f0-0fb4-4604-82b3-ab3db72b8a53
+          role: system
+          text: '根据原始问题"{{#sys.query#}}"
+
+            然后结合优化整理分析报告{{#1751546580286.text#}}
+
+            来给问题打分，纬度包含：
+
+            1. 文本清晰度：考虑错别字，标点符号
+
+            2. 问题完整度：是否有大的结构性缺陷
+
+            3. 问题关键性：是否直击本质
+
+            4. 问题具体度：是否泛泛而谈，而不深入
+
+            5. 问题意义性质：问题本身的意义重要程度
+
+
+            根据以上给出原始问题的好问题指数（0～10分，精度小数点后一位），并给出简洁的理由
+
+
+            结构如下：
+
+
+            好问题指数： X分/10分
+
+            - 文本清晰度得分： X分/10分
+
+            - 问题完整度得分 : X分/10分
+
+            - 问题关键性得分 : X分/10分
+
+            - 问题具体度得分 : X分/10分
+
+            - 问题意义性质得分 : X分/10分
+
+
+            得分理由： xxx'
+        selected: false
+        title: 问题打分
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 87
+      id: '1760516630761'
+      position:
+        x: 1605.754366479105
+        y: 435
+      positionAbsolute:
+        x: 1605.754366479105
+        y: 435
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: -503.225713862249
+      y: 10.205288403695306
+      zoom: 0.5518357939387347
+  rag_pipeline_variables: []
